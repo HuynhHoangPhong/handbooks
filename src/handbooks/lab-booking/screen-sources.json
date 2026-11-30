@@ -1,0 +1,46 @@
+{
+  "32": {
+    "name": "LoginPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/auth/pages/LoginPage.tsx"
+  },
+  "33": {
+    "name": "DeviceCatalogPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/booking/pages/DeviceCatalogPage.tsx"
+  },
+  "34": {
+    "name": "EquipmentCalendarPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/booking/pages/EquipmentCalendarPage.tsx"
+  },
+  "35": {
+    "name": "MyRequestsPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/booking/pages/MyRequestsPage.tsx"
+  },
+  "36": {
+    "name": "ApprovalQueuePage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/approval/pages/ApprovalQueuePage.tsx"
+  },
+  "37": {
+    "name": "HandoverListPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/handover/pages/HandoverListPage.tsx"
+  },
+  "38": {
+    "name": "ReturnsListPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/returns/pages/ReturnsListPage.tsx"
+  },
+  "39": {
+    "name": "DevicesPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/devices/pages/DevicesPage.tsx"
+  },
+  "40": {
+    "name": "MaintenancePage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/devices/pages/MaintenancePage.tsx"
+  },
+  "41": {
+    "name": "AccountsPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/admin/pages/AccountsPage.tsx"
+  },
+  "42": {
+    "name": "RolesPage.tsx",
+    "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/admin/pages/RolesPage.tsx"
+  }
+}

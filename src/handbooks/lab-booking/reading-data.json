@@ -1,0 +1,777 @@
+{
+  "uc": {
+    "uc1": [
+      {
+        "label": "Mã use case",
+        "value": "UC1"
+      },
+      {
+        "label": "Tên use case",
+        "value": "Tạo yêu cầu mượn (`Create Borrow Request`)"
+      },
+      {
+        "label": "Tác nhân",
+        "value": "Người mượn (sinh viên, giảng viên)"
+      },
+      {
+        "label": "Mức độ hoàn thiện",
+        "value": "`Focused`"
+      },
+      {
+        "label": "Tóm tắt",
+        "value": "Người mượn gửi yêu cầu theo loại thiết bị, số lượng và khoảng thời gian. Hệ thống kiểm tra và tạo yêu cầu chờ duyệt."
+      },
+      {
+        "label": "Bước 1 · Tác nhân",
+        "value": "Thực hiện `Authenticate User`."
+      },
+      {
+        "label": "Bước 2 · Tác nhân",
+        "value": "Người mượn chọn tạo yêu cầu mượn."
+      },
+      {
+        "label": "Bước 3 · Tác nhân",
+        "value": "Người mượn nhập khoảng thời gian, mục đích, các loại thiết bị và số lượng."
+      },
+      {
+        "label": "Bước 4 · Hệ thống",
+        "value": "Hệ thống thực hiện `Validate Borrowing Rules`. E1"
+      },
+      {
+        "label": "Bước 5 · Hệ thống",
+        "value": "Hệ thống thực hiện `Check Equipment Availability` cho từng loại thiết bị. A1"
+      },
+      {
+        "label": "Bước 6 · Hệ thống",
+        "value": "Hệ thống tạo yêu cầu ở trạng thái `Pending`."
+      },
+      {
+        "label": "Bước 7 · Hệ thống",
+        "value": "Hệ thống hiển thị yêu cầu trong danh sách của người mượn. Use case kết thúc."
+      },
+      {
+        "label": "Luồng thay thế",
+        "value": "A1. Nếu có loại thiết bị không đủ số lượng, hệ thống thực hiện `Suggest Alternative Time Slots` và hiển thị các khung giờ còn đủ thiết bị. Người mượn chọn một khung giờ gợi ý thì quay lại bước 4. Không chọn thì use case kết thúc và không có yêu cầu nào được tạo."
+      },
+      {
+        "label": "Luồng ngoại lệ",
+        "value": "E1. Nếu vi phạm quy tắc mượn, hệ thống hiển thị quy tắc bị vi phạm. Quay lại bước 3."
+      },
+      {
+        "label": "Điểm mở rộng",
+        "value": "Availability conflict (thuộc Check Equipment Availability) — tại bước 5, nếu không đủ thiết bị (`hasConflict = true`), thực hiện Suggest Alternative Time Slots."
+      },
+      {
+        "label": "Sự kiện kích hoạt",
+        "value": "Người mượn cần thiết bị cho một buổi thực hành."
+      },
+      {
+        "label": "Giả định",
+        "value": "Danh mục và lịch thiết bị đã được cập nhật."
+      },
+      {
+        "label": "Tiền điều kiện",
+        "value": "Người mượn có tài khoản với vai trò Student hoặc Lecturer."
+      },
+      {
+        "label": "Hậu điều kiện",
+        "value": "Yêu cầu mới ở trạng thái `Pending`, chưa được gán thiết bị cụ thể."
+      },
+      {
+        "label": "Quy tắc nghiệp vụ",
+        "value": "1.1, 1.2, 1.3, 1.4, 1.5"
+      },
+      {
+        "label": "Tác giả đặc tả (theo PRD)",
+        "value": "Trương Huy Bảo"
+      },
+      {
+        "label": "Ngày ghi trong PRD",
+        "value": "18/10/2026"
+      },
+      {
+        "label": "Sơ đồ hoạt động",
+        "value": "Hình 8"
+      }
+    ],
+    "uc2": [
+      {
+        "label": "Mã use case",
+        "value": "UC2"
+      },
+      {
+        "label": "Tên use case",
+        "value": "Gia hạn yêu cầu mượn (`Extend Borrow Request`)"
+      },
+      {
+        "label": "Tác nhân",
+        "value": "Người mượn (sinh viên, giảng viên)"
+      },
+      {
+        "label": "Mức độ hoàn thiện",
+        "value": "`Focused`"
+      },
+      {
+        "label": "Tóm tắt",
+        "value": "Người mượn kéo dài giờ kết thúc của yêu cầu đã duyệt hoặc đang sử dụng, nếu phần thời gian kéo dài không chồng lấn lịch khác."
+      },
+      {
+        "label": "Bước 1 · Tác nhân",
+        "value": "Thực hiện `Authenticate User`."
+      },
+      {
+        "label": "Bước 2 · Tác nhân",
+        "value": "Người mượn mở một yêu cầu ở trạng thái `Approved` hoặc `InUse` và chọn gia hạn."
+      },
+      {
+        "label": "Bước 3 · Tác nhân",
+        "value": "Người mượn nhập giờ kết thúc mới."
+      },
+      {
+        "label": "Bước 4 · Hệ thống",
+        "value": "Hệ thống thực hiện `Validate Borrowing Rules` với giờ kết thúc mới. E1"
+      },
+      {
+        "label": "Bước 5 · Hệ thống",
+        "value": "Hệ thống thực hiện `Check Equipment Availability` cho các thiết bị đã gán trong phần thời gian kéo dài. E2"
+      },
+      {
+        "label": "Bước 6 · Hệ thống",
+        "value": "Hệ thống cập nhật giờ kết thúc của yêu cầu."
+      },
+      {
+        "label": "Bước 7 · Hệ thống",
+        "value": "Hệ thống hiển thị yêu cầu với giờ kết thúc mới. Use case kết thúc."
+      },
+      {
+        "label": "Luồng thay thế",
+        "value": "Không có."
+      },
+      {
+        "label": "Luồng ngoại lệ",
+        "value": "E1. Nếu giờ kết thúc mới không hợp lệ (không sau giờ cũ hoặc vượt thời lượng tối đa), hệ thống hiển thị lý do. Quay lại bước 3."
+      },
+      {
+        "label": "Luồng ngoại lệ",
+        "value": "E2. Nếu có thiết bị đã được đặt hoặc bảo trì trong phần thời gian kéo dài, hệ thống từ chối gia hạn và giữ nguyên giờ kết thúc cũ. Use case kết thúc."
+      },
+      {
+        "label": "Điểm mở rộng",
+        "value": "Không có. Khi gia hạn bị xung đột, hệ thống không gợi ý khung giờ khác."
+      },
+      {
+        "label": "Sự kiện kích hoạt",
+        "value": "Người mượn cần dùng thiết bị lâu hơn dự kiến."
+      },
+      {
+        "label": "Giả định",
+        "value": "Không có."
+      },
+      {
+        "label": "Tiền điều kiện",
+        "value": "Yêu cầu thuộc về người mượn và đang ở trạng thái `Approved` hoặc `InUse`."
+      },
+      {
+        "label": "Hậu điều kiện",
+        "value": "Giờ kết thúc được cập nhật, hoặc giữ nguyên nếu bị từ chối."
+      },
+      {
+        "label": "Quy tắc nghiệp vụ",
+        "value": "1.1, 1.2, 1.4, 1.8"
+      },
+      {
+        "label": "Tác giả đặc tả (theo PRD)",
+        "value": "Trương Huy Bảo"
+      },
+      {
+        "label": "Ngày ghi trong PRD",
+        "value": "18/10/2026"
+      },
+      {
+        "label": "Sơ đồ hoạt động",
+        "value": "Hình 9"
+      }
+    ],
+    "uc3": [
+      {
+        "label": "Mã use case",
+        "value": "UC3"
+      },
+      {
+        "label": "Tên use case",
+        "value": "Xét duyệt yêu cầu mượn (`Review Borrow Request`)"
+      },
+      {
+        "label": "Tác nhân",
+        "value": "Cán bộ phòng thực hành"
+      },
+      {
+        "label": "Mức độ hoàn thiện",
+        "value": "`Focused`"
+      },
+      {
+        "label": "Tóm tắt",
+        "value": "Cán bộ xem yêu cầu đang chờ, duyệt và gán thiết bị cụ thể, hoặc từ chối kèm lý do."
+      },
+      {
+        "label": "Bước 1 · Tác nhân",
+        "value": "Thực hiện `Authenticate User`."
+      },
+      {
+        "label": "Bước 2 · Tác nhân",
+        "value": "Cán bộ mở danh sách yêu cầu chờ duyệt và chọn một yêu cầu."
+      },
+      {
+        "label": "Bước 3 · Hệ thống",
+        "value": "Hệ thống hiển thị chi tiết yêu cầu."
+      },
+      {
+        "label": "Bước 4 · Hệ thống",
+        "value": "Hệ thống thực hiện `Check Equipment Availability` để kiểm tra lại lịch tại thời điểm duyệt. E1"
+      },
+      {
+        "label": "Bước 5 · Hệ thống",
+        "value": "Hệ thống thực hiện `Assign Specific Devices`, đề xuất thiết bị cụ thể cho từng loại."
+      },
+      {
+        "label": "Bước 6 · Tác nhân",
+        "value": "Cán bộ xem đề xuất, có thể đổi sang thiết bị khác cùng loại, rồi chọn duyệt. A1"
+      },
+      {
+        "label": "Bước 7 · Hệ thống",
+        "value": "Hệ thống gán thiết bị, chuyển yêu cầu sang `Approved` và thông báo cho người mượn. Use case kết thúc."
+      },
+      {
+        "label": "Luồng thay thế",
+        "value": "A1. Cán bộ chọn từ chối và nhập lý do. Hệ thống chuyển yêu cầu sang `Rejected` và thông báo cho người mượn. Use case kết thúc."
+      },
+      {
+        "label": "Luồng ngoại lệ",
+        "value": "E1. Nếu không còn đủ thiết bị do lịch đã thay đổi, hệ thống cảnh báo và cán bộ chỉ có thể từ chối. Chuyển sang A1."
+      },
+      {
+        "label": "Điểm mở rộng",
+        "value": "Không có."
+      },
+      {
+        "label": "Sự kiện kích hoạt",
+        "value": "Có yêu cầu mới ở trạng thái `Pending`."
+      },
+      {
+        "label": "Giả định",
+        "value": "Cán bộ nắm tình trạng thực tế của thiết bị."
+      },
+      {
+        "label": "Tiền điều kiện",
+        "value": "Tác nhân có vai trò Lab Staff. Yêu cầu ở trạng thái `Pending`."
+      },
+      {
+        "label": "Hậu điều kiện",
+        "value": "Yêu cầu ở trạng thái `Approved` với thiết bị cụ thể đã gán, hoặc `Rejected` kèm lý do."
+      },
+      {
+        "label": "Quy tắc nghiệp vụ",
+        "value": "1.2, 1.3, 1.6, 1.14"
+      },
+      {
+        "label": "Tác giả đặc tả (theo PRD)",
+        "value": "Nguyễn Lâm Gia Huy"
+      },
+      {
+        "label": "Ngày ghi trong PRD",
+        "value": "18/10/2026"
+      },
+      {
+        "label": "Sơ đồ hoạt động",
+        "value": "Hình 10"
+      }
+    ],
+    "uc4": [
+      {
+        "label": "Mã use case",
+        "value": "UC4"
+      },
+      {
+        "label": "Tên use case",
+        "value": "Bàn giao thiết bị (`Hand Over Devices`)"
+      },
+      {
+        "label": "Tác nhân",
+        "value": "Cán bộ phòng thực hành"
+      },
+      {
+        "label": "Mức độ hoàn thiện",
+        "value": "`Focused`"
+      },
+      {
+        "label": "Tóm tắt",
+        "value": "Cán bộ giao thiết bị theo yêu cầu đã duyệt, đổi máy nếu máy đã gán đang hỏng, và lập phiếu bàn giao."
+      },
+      {
+        "label": "Bước 1 · Tác nhân",
+        "value": "Thực hiện `Authenticate User`."
+      },
+      {
+        "label": "Bước 2 · Tác nhân",
+        "value": "Cán bộ chọn một yêu cầu `Approved` đã đến giờ nhận."
+      },
+      {
+        "label": "Bước 3 · Hệ thống",
+        "value": "Hệ thống hiển thị các thiết bị đã gán kèm tình trạng."
+      },
+      {
+        "label": "Bước 4 · Tác nhân",
+        "value": "Cán bộ kiểm tra từng thiết bị và xác nhận tình trạng. A1"
+      },
+      {
+        "label": "Bước 5 · Hệ thống",
+        "value": "Hệ thống lập phiếu bàn giao (`HandoverRecord`), ghi từng mã tài sản và tình trạng lúc giao."
+      },
+      {
+        "label": "Bước 6 · Hệ thống",
+        "value": "Hệ thống chuyển yêu cầu sang `InUse`. Use case kết thúc."
+      },
+      {
+        "label": "Luồng thay thế",
+        "value": "A1. Nếu có thiết bị đã gán đang `Broken`, hệ thống thực hiện `Reassign Device` để thay bằng thiết bị cùng loại còn phục vụ được. Quay lại bước 4. E1"
+      },
+      {
+        "label": "Luồng ngoại lệ",
+        "value": "E1. Nếu không còn thiết bị thay thế, hệ thống chuyển yêu cầu sang `NeedsAttention` và báo cho cán bộ. Use case kết thúc."
+      },
+      {
+        "label": "Điểm mở rộng",
+        "value": "Assigned Device `Broken` — tại bước 4, nếu thiết bị đã gán có trạng thái `Broken`, thực hiện Reassign Device."
+      },
+      {
+        "label": "Sự kiện kích hoạt",
+        "value": "Người mượn đến phòng thực hành nhận thiết bị."
+      },
+      {
+        "label": "Giả định",
+        "value": "Người mượn xuất trình được thông tin yêu cầu."
+      },
+      {
+        "label": "Tiền điều kiện",
+        "value": "Tác nhân có vai trò Lab Staff. Yêu cầu ở trạng thái `Approved`."
+      },
+      {
+        "label": "Hậu điều kiện",
+        "value": "Phiếu bàn giao được lưu và yêu cầu ở trạng thái `InUse`, hoặc yêu cầu ở trạng thái `NeedsAttention`."
+      },
+      {
+        "label": "Quy tắc nghiệp vụ",
+        "value": "1.3, 1.10, 1.14"
+      },
+      {
+        "label": "Tác giả đặc tả (theo PRD)",
+        "value": "Đỗ Ngọc Thành Nhân"
+      },
+      {
+        "label": "Ngày ghi trong PRD",
+        "value": "18/10/2026"
+      },
+      {
+        "label": "Sơ đồ hoạt động",
+        "value": "Hình 11"
+      }
+    ],
+    "uc5": [
+      {
+        "label": "Mã use case",
+        "value": "UC5"
+      },
+      {
+        "label": "Tên use case",
+        "value": "Tiếp nhận thiết bị trả (`Receive Returned Devices`)"
+      },
+      {
+        "label": "Tác nhân",
+        "value": "Cán bộ phòng thực hành"
+      },
+      {
+        "label": "Mức độ hoàn thiện",
+        "value": "`Focused`"
+      },
+      {
+        "label": "Tóm tắt",
+        "value": "Cán bộ nhận lại thiết bị, đối chiếu từng mã tài sản, ghi nhận thiếu hoặc hư hỏng và lập biên bản trả."
+      },
+      {
+        "label": "Bước 1 · Tác nhân",
+        "value": "Thực hiện `Authenticate User`."
+      },
+      {
+        "label": "Bước 2 · Tác nhân",
+        "value": "Cán bộ chọn yêu cầu `InUse` hoặc `Overdue` mà người mượn đến trả."
+      },
+      {
+        "label": "Bước 3 · Hệ thống",
+        "value": "Hệ thống liệt kê các thiết bị theo phiếu bàn giao."
+      },
+      {
+        "label": "Bước 4 · Tác nhân",
+        "value": "Cán bộ đối chiếu từng mã tài sản và đánh dấu Tốt, Hư hỏng hoặc Thiếu. A1, A2"
+      },
+      {
+        "label": "Bước 5 · Hệ thống",
+        "value": "Hệ thống lập biên bản trả (`ReturnRecord`)."
+      },
+      {
+        "label": "Bước 6 · Hệ thống",
+        "value": "Hệ thống chuyển yêu cầu sang `Returned`. Use case kết thúc."
+      },
+      {
+        "label": "Luồng thay thế",
+        "value": "A1. Nếu có thiết bị hư hỏng, hệ thống thực hiện `Record Damage` — lưu ghi chú và chuyển thiết bị sang `Broken`. Tiếp tục bước 5."
+      },
+      {
+        "label": "Luồng thay thế",
+        "value": "A2. Nếu có thiết bị thiếu, hệ thống thực hiện `Record Missing Device`. Sau bước 5, yêu cầu chuyển sang `PartiallyReturned` thay vì `Returned`. Use case kết thúc."
+      },
+      {
+        "label": "Luồng ngoại lệ",
+        "value": "Không có."
+      },
+      {
+        "label": "Điểm mở rộng",
+        "value": "Device Damaged — tại bước 4, nếu có thiết bị được đánh dấu Hư hỏng, thực hiện Record Damage."
+      },
+      {
+        "label": "Điểm mở rộng",
+        "value": "Device Missing — tại bước 4, nếu có thiết bị được đánh dấu Thiếu, thực hiện Record Missing Device."
+      },
+      {
+        "label": "Sự kiện kích hoạt",
+        "value": "Người mượn mang thiết bị đến trả."
+      },
+      {
+        "label": "Giả định",
+        "value": "Không có."
+      },
+      {
+        "label": "Tiền điều kiện",
+        "value": "Tác nhân có vai trò Lab Staff. Yêu cầu ở trạng thái `InUse` hoặc `Overdue`."
+      },
+      {
+        "label": "Hậu điều kiện",
+        "value": "Biên bản trả được lưu. Yêu cầu ở trạng thái `Returned` hoặc `PartiallyReturned`. Thiết bị hư hỏng ở trạng thái `Broken`."
+      },
+      {
+        "label": "Quy tắc nghiệp vụ",
+        "value": "1.11, 1.12, 1.14"
+      },
+      {
+        "label": "Tác giả đặc tả (theo PRD)",
+        "value": "Đỗ Ngọc Thành Nhân"
+      },
+      {
+        "label": "Ngày ghi trong PRD",
+        "value": "18/10/2026"
+      },
+      {
+        "label": "Sơ đồ hoạt động",
+        "value": "Hình 12"
+      }
+    ],
+    "uc6": [
+      {
+        "label": "Mã use case",
+        "value": "UC6"
+      },
+      {
+        "label": "Tên use case",
+        "value": "Lập lịch bảo trì (`Schedule Maintenance`)"
+      },
+      {
+        "label": "Tác nhân",
+        "value": "Cán bộ phòng thực hành"
+      },
+      {
+        "label": "Mức độ hoàn thiện",
+        "value": "`Focused`"
+      },
+      {
+        "label": "Tóm tắt",
+        "value": "Cán bộ tạo khoảng thời gian bảo trì cho một thiết bị. Hệ thống từ chối nếu trùng yêu cầu đã duyệt."
+      },
+      {
+        "label": "Bước 1 · Tác nhân",
+        "value": "Thực hiện `Authenticate User`."
+      },
+      {
+        "label": "Bước 2 · Tác nhân",
+        "value": "Cán bộ chọn một thiết bị và chọn lập lịch bảo trì."
+      },
+      {
+        "label": "Bước 3 · Tác nhân",
+        "value": "Cán bộ nhập khoảng thời gian và lý do bảo trì."
+      },
+      {
+        "label": "Bước 4 · Hệ thống",
+        "value": "Hệ thống kiểm tra khoảng thời gian hợp lệ. E1"
+      },
+      {
+        "label": "Bước 5 · Hệ thống",
+        "value": "Hệ thống thực hiện `Check Equipment Availability` cho thiết bị trong khoảng thời gian đó. A1"
+      },
+      {
+        "label": "Bước 6 · Hệ thống",
+        "value": "Hệ thống lưu lịch bảo trì (`MaintenanceWindow`)."
+      },
+      {
+        "label": "Bước 7 · Hệ thống",
+        "value": "Hệ thống hiển thị lịch bảo trì trên lịch thiết bị. Use case kết thúc."
+      },
+      {
+        "label": "Luồng thay thế",
+        "value": "A1. Nếu trùng yêu cầu đã duyệt, hệ thống thực hiện `List Affected Requests` và hiển thị các yêu cầu bị ảnh hưởng. Cán bộ chọn khoảng thời gian khác thì quay lại bước 3. Không chọn thì use case kết thúc."
+      },
+      {
+        "label": "Luồng ngoại lệ",
+        "value": "E1. Nếu thời điểm bắt đầu không trước thời điểm kết thúc, hệ thống hiển thị lỗi. Quay lại bước 3."
+      },
+      {
+        "label": "Điểm mở rộng",
+        "value": "Conflict With `Approved` Requests — tại bước 5, nếu trùng yêu cầu đã duyệt (`hasConflict = true`), thực hiện List Affected Requests."
+      },
+      {
+        "label": "Sự kiện kích hoạt",
+        "value": "Thiết bị cần bảo dưỡng định kỳ hoặc sửa chữa."
+      },
+      {
+        "label": "Giả định",
+        "value": "Thời gian bảo trì đã được thống nhất với bộ phận kỹ thuật."
+      },
+      {
+        "label": "Tiền điều kiện",
+        "value": "Tác nhân có vai trò Lab Staff. Thiết bị không ở trạng thái `Retired`."
+      },
+      {
+        "label": "Hậu điều kiện",
+        "value": "Lịch bảo trì được lưu. Thiết bị không nhận đặt mượn trong khoảng thời gian đó."
+      },
+      {
+        "label": "Quy tắc nghiệp vụ",
+        "value": "1.1, 1.2, 1.13, 1.14"
+      },
+      {
+        "label": "Tác giả đặc tả (theo PRD)",
+        "value": "Huỳnh Hoàng Phong"
+      },
+      {
+        "label": "Ngày ghi trong PRD",
+        "value": "18/10/2026"
+      },
+      {
+        "label": "Sơ đồ hoạt động",
+        "value": "Hình 13"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "topic": "Kiến trúc và cách chạy hệ thống",
+      "links": [
+        {
+          "name": "README.md",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/README.md"
+        },
+        {
+          "name": "docker-compose.yml",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/docker-compose.yml"
+        }
+      ]
+    },
+    {
+      "topic": "Quy định nghiệp vụ và giới hạn",
+      "links": [
+        {
+          "name": "glossary.md",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/docs/glossary.md"
+        },
+        {
+          "name": "appsettings.json",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Api/appsettings.json"
+        },
+        {
+          "name": "TimeRange.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Domain/Scheduling/TimeRange.cs"
+        }
+      ]
+    },
+    {
+      "topic": "Màn hình, gọi API và đăng ký endpoint",
+      "links": [
+        {
+          "name": "CreateRequestPage.tsx",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/features/booking/pages/CreateRequestPage.tsx"
+        },
+        {
+          "name": "borrow-requests.ts",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/frontend/src/api/borrow-requests.ts"
+        },
+        {
+          "name": "BookingEndpointExtensions.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Api/Booking/BookingEndpointExtensions.cs"
+        }
+      ]
+    },
+    {
+      "topic": "UC1 · Tạo yêu cầu",
+      "links": [
+        {
+          "name": "CreateBorrowRequestHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Booking/CreateBorrowRequest/CreateBorrowRequestHandler.cs"
+        }
+      ]
+    },
+    {
+      "topic": "UC2 · Gia hạn và thao tác hủy",
+      "links": [
+        {
+          "name": "ExtendBorrowRequestHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Booking/ExtendBorrowRequest/ExtendBorrowRequestHandler.cs"
+        },
+        {
+          "name": "CancelBorrowRequestHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Booking/CancelBorrowRequest/CancelBorrowRequestHandler.cs"
+        }
+      ]
+    },
+    {
+      "topic": "UC3 · Duyệt và từ chối",
+      "links": [
+        {
+          "name": "ApproveBorrowRequestHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Approval/ApproveBorrowRequest/ApproveBorrowRequestHandler.cs"
+        },
+        {
+          "name": "RejectBorrowRequestHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Approval/RejectBorrowRequest/RejectBorrowRequestHandler.cs"
+        }
+      ]
+    },
+    {
+      "topic": "UC4 · Bàn giao và gán lại",
+      "links": [
+        {
+          "name": "HandOverDevicesHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Handover/HandOverDevices/HandOverDevicesHandler.cs"
+        },
+        {
+          "name": "ReassignDeviceHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Handover/ReassignDevice/ReassignDeviceHandler.cs"
+        }
+      ]
+    },
+    {
+      "topic": "UC5 · Nhận trả",
+      "links": [
+        {
+          "name": "ReceiveReturnHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Returns/ReceiveReturn/ReceiveReturnHandler.cs"
+        }
+      ]
+    },
+    {
+      "topic": "UC6 · Bảo trì",
+      "links": [
+        {
+          "name": "MaintenanceEndpoints.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Api/Maintenance/MaintenanceEndpoints.cs"
+        },
+        {
+          "name": "MaintenanceService.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Maintenance/MaintenanceService.cs"
+        }
+      ]
+    },
+    {
+      "topic": "Kiểm tra khả dụng và chọn tài sản",
+      "links": [
+        {
+          "name": "BookingAvailabilityService.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Application/Booking/Availability/BookingAvailabilityService.cs"
+        },
+        {
+          "name": "LeastUsedDeviceAssignmentStrategy.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Domain/BorrowRequests/Assignment/LeastUsedDeviceAssignmentStrategy.cs"
+        }
+      ]
+    },
+    {
+      "topic": "Trạng thái yêu cầu và thiết bị",
+      "links": [
+        {
+          "name": "BorrowRequest.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Domain/BorrowRequests/BorrowRequest.cs"
+        },
+        {
+          "name": "BorrowRequestStatus.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Domain/BorrowRequests/BorrowRequestStatus.cs"
+        },
+        {
+          "name": "DeviceStatus.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Domain/Devices/DeviceStatus.cs"
+        }
+      ]
+    },
+    {
+      "topic": "Lưu trữ và ERD",
+      "links": [
+        {
+          "name": "LabBookingDbContext.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Infrastructure/Booking/Persistence/LabBookingDbContext.cs"
+        },
+        {
+          "name": "AuthDbContext.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Infrastructure/Identity/Persistence/AuthDbContext.cs"
+        },
+        {
+          "name": "lab-booking-erd.drawio",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/docs/erd/lab-booking-erd.drawio"
+        }
+      ]
+    },
+    {
+      "topic": "Sự kiện xét duyệt và thông báo",
+      "links": [
+        {
+          "name": "BorrowRequestReviewLogHandler.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Infrastructure/Approval/Events/BorrowRequestReviewLogHandler.cs"
+        },
+        {
+          "name": "RequestChangeNotifications.cs",
+          "url": "https://github.com/n1giahuy/lab-booking/blob/df096636c36c7883ddce8117383ae825c4d8b1d1/backend/src/LabBooking.Infrastructure/Booking/Persistence/RequestChangeNotifications.cs"
+        }
+      ]
+    }
+  ],
+  "erdTables": [
+    "Users",
+    "Roles",
+    "UserRoles",
+    "UserClaims",
+    "RoleClaims",
+    "UserLogins",
+    "UserTokens",
+    "DeviceTypes",
+    "Devices",
+    "BorrowRequests",
+    "BorrowRequestLines",
+    "DeviceAssignments",
+    "HandoverRecords",
+    "HandoverLines",
+    "ReturnRecords",
+    "ReturnLines",
+    "MaintenanceWindows",
+    "BorrowRequestIssues",
+    "BorrowRequestEvents",
+    "DeviceTypeEvents",
+    "DeviceEvents",
+    "MaintenanceWindowEvents",
+    "UserEvents",
+    "Notifications"
+  ]
+}

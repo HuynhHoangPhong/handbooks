@@ -1,0 +1,1551 @@
+{
+  "Users": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "UserName",
+        "key": "",
+        "type": "nvarchar(256)"
+      },
+      {
+        "name": "NormalizedUserName",
+        "key": "UK",
+        "type": "nvarchar(256)"
+      },
+      {
+        "name": "Email",
+        "key": "",
+        "type": "nvarchar(256)"
+      },
+      {
+        "name": "NormalizedEmail",
+        "key": "UK",
+        "type": "nvarchar(256)"
+      },
+      {
+        "name": "EmailConfirmed",
+        "key": "",
+        "type": "bit"
+      },
+      {
+        "name": "PasswordHash",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "SecurityStamp",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "ConcurrencyStamp",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "TwoFactorEnabled",
+        "key": "",
+        "type": "bit"
+      },
+      {
+        "name": "LockoutEnd",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "LockoutEnabled",
+        "key": "",
+        "type": "bit"
+      },
+      {
+        "name": "AccessFailedCount",
+        "key": "",
+        "type": "int"
+      },
+      {
+        "name": "Name",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "StudentId",
+        "key": "UK*",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "FacultyName",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "IsActive",
+        "key": "",
+        "type": "bit"
+      },
+      {
+        "name": "MustChangePassword",
+        "key": "",
+        "type": "bit"
+      },
+      {
+        "name": "CreatedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "LastLoginAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      }
+    ],
+    "references": []
+  },
+  "Roles": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Name",
+        "key": "",
+        "type": "nvarchar(256)"
+      },
+      {
+        "name": "NormalizedName",
+        "key": "UK",
+        "type": "nvarchar(256)"
+      },
+      {
+        "name": "ConcurrencyStamp",
+        "key": "",
+        "type": "nvarchar(max)"
+      }
+    ],
+    "references": []
+  },
+  "UserRoles": {
+    "columns": [
+      {
+        "name": "UserId",
+        "key": "PK, FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "RoleId",
+        "key": "PK, FK",
+        "type": "uniqueidentifier"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_UserRoles_User"
+      },
+      {
+        "table": "Roles",
+        "name": "FK_UserRoles_Role"
+      }
+    ]
+  },
+  "UserClaims": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "int"
+      },
+      {
+        "name": "UserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ClaimType",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "ClaimValue",
+        "key": "",
+        "type": "nvarchar(max)"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_UserClaims_Owner"
+      }
+    ]
+  },
+  "RoleClaims": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "int"
+      },
+      {
+        "name": "RoleId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ClaimType",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "ClaimValue",
+        "key": "",
+        "type": "nvarchar(max)"
+      }
+    ],
+    "references": [
+      {
+        "table": "Roles",
+        "name": "FK_RoleClaims_Owner"
+      }
+    ]
+  },
+  "UserLogins": {
+    "columns": [
+      {
+        "name": "LoginProvider",
+        "key": "PK",
+        "type": "nvarchar(128)"
+      },
+      {
+        "name": "ProviderKey",
+        "key": "PK",
+        "type": "nvarchar(128)"
+      },
+      {
+        "name": "ProviderDisplayName",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "UserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_UserLogins_User"
+      }
+    ]
+  },
+  "UserTokens": {
+    "columns": [
+      {
+        "name": "UserId",
+        "key": "PK, FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "LoginProvider",
+        "key": "PK",
+        "type": "nvarchar(128)"
+      },
+      {
+        "name": "Name",
+        "key": "PK",
+        "type": "nvarchar(128)"
+      },
+      {
+        "name": "Value",
+        "key": "",
+        "type": "nvarchar(max)"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_UserTokens_User"
+      }
+    ]
+  },
+  "DeviceTypes": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Code",
+        "key": "UK",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "Name",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "Description",
+        "key": "",
+        "type": "nvarchar(1000)"
+      },
+      {
+        "name": "IsActive",
+        "key": "",
+        "type": "bit"
+      },
+      {
+        "name": "RowVersion",
+        "key": "",
+        "type": "rowversion"
+      }
+    ],
+    "references": []
+  },
+  "Devices": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "DeviceTypeId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "AssetCode",
+        "key": "UK",
+        "type": "nvarchar(100)"
+      },
+      {
+        "name": "Status",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "Note",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "CreatedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "RowVersion",
+        "key": "",
+        "type": "rowversion"
+      }
+    ],
+    "references": [
+      {
+        "table": "DeviceTypes",
+        "name": "FK_Devices_Type"
+      }
+    ]
+  },
+  "BorrowRequests": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Number",
+        "key": "UK",
+        "type": "bigint"
+      },
+      {
+        "name": "BorrowerId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "CreatedByUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "StartAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "EndAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "Purpose",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "Status",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "CreatedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "PickupDeadlineAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "ApprovedBy",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ApprovedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "StaffNote",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "RejectedBy",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "RejectedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "RejectReason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "CancelledByUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "CancellationActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "CancelledAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "CancellationReasonCode",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "CancelReason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "RowVersion",
+        "key": "",
+        "type": "rowversion"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_BorrowRequests_BorrowerId"
+      }
+    ]
+  },
+  "BorrowRequestLines": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "BorrowRequestId",
+        "key": "FK, UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "DeviceTypeId",
+        "key": "FK, UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Quantity",
+        "key": "",
+        "type": "int"
+      }
+    ],
+    "references": [
+      {
+        "table": "BorrowRequests",
+        "name": "FK_BorrowRequestLines_Request"
+      },
+      {
+        "table": "DeviceTypes",
+        "name": "FK_BorrowRequestLines_Type"
+      }
+    ]
+  },
+  "DeviceAssignments": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "BorrowRequestLineId",
+        "key": "FK, UK*",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "DeviceId",
+        "key": "FK, UK*",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "AssignedByUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "AssignedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "ReleasedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "ReleaseReason",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "ReleasedByUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ReleaseActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      }
+    ],
+    "references": [
+      {
+        "table": "BorrowRequestLines",
+        "name": "FK_DeviceAssignments_Line"
+      },
+      {
+        "table": "Devices",
+        "name": "FK_DeviceAssignments_Device"
+      },
+      {
+        "table": "Users",
+        "name": "FK_DeviceAssignments_Assigner"
+      }
+    ]
+  },
+  "HandoverRecords": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Number",
+        "key": "UK",
+        "type": "bigint"
+      },
+      {
+        "name": "BorrowRequestId",
+        "key": "FK, UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "HandedOverByStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "HandedOverAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "StaffNameSnapshot",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "BorrowerNameSnapshot",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "Note",
+        "key": "",
+        "type": "nvarchar(2000)"
+      }
+    ],
+    "references": [
+      {
+        "table": "BorrowRequests",
+        "name": "FK_HandoverRecords_Request"
+      },
+      {
+        "table": "Users",
+        "name": "FK_HandoverRecords_Staff"
+      }
+    ]
+  },
+  "HandoverLines": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "HandoverRecordId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "DeviceAssignmentId",
+        "key": "FK, UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ConditionNote",
+        "key": "",
+        "type": "nvarchar(1000)"
+      }
+    ],
+    "references": [
+      {
+        "table": "HandoverRecords",
+        "name": "FK_HandoverLines_Header"
+      },
+      {
+        "table": "DeviceAssignments",
+        "name": "FK_HandoverLines_Allocation"
+      }
+    ]
+  },
+  "ReturnRecords": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Number",
+        "key": "UK",
+        "type": "bigint"
+      },
+      {
+        "name": "HandoverRecordId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ReceivedByStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "InspectedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "StaffNameSnapshot",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "Note",
+        "key": "",
+        "type": "nvarchar(2000)"
+      }
+    ],
+    "references": [
+      {
+        "table": "HandoverRecords",
+        "name": "FK_ReturnRecords_Handover"
+      },
+      {
+        "table": "Users",
+        "name": "FK_ReturnRecords_Staff"
+      }
+    ]
+  },
+  "ReturnLines": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ReturnRecordId",
+        "key": "FK, UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "HandoverLineId",
+        "key": "FK, UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Condition",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "Note",
+        "key": "",
+        "type": "nvarchar(2000)"
+      }
+    ],
+    "references": [
+      {
+        "table": "ReturnRecords",
+        "name": "FK_ReturnLines_Receipt"
+      },
+      {
+        "table": "HandoverLines",
+        "name": "FK_ReturnLines_Handover"
+      }
+    ]
+  },
+  "MaintenanceWindows": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "DeviceId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "StartAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "EndAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "Status",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "Reason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "CreatedByStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "CreatedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "ActualStartedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "StartedByStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ActualCompletedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "CompletedByStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Outcome",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "CompletionNote",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "CancelledAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "CancelledByStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "CancelReason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "RowVersion",
+        "key": "",
+        "type": "rowversion"
+      }
+    ],
+    "references": [
+      {
+        "table": "Devices",
+        "name": "FK_MaintenanceWindows_Device"
+      },
+      {
+        "table": "Users",
+        "name": "FK_MaintenanceWindows_CreatedByStaffId"
+      }
+    ]
+  },
+  "BorrowRequestIssues": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "AffectedAssignmentId",
+        "key": "FK, UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Type",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "Description",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "Status",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "DetectedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "DetectedByUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "DetectionActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "AssignedToStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ResolutionDeadlineAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "StartedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "ClosedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "ClosedByUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ClosureActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "Outcome",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "ResolutionAssignmentId",
+        "key": "FK, UK*",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ResolutionNote",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "RowVersion",
+        "key": "",
+        "type": "rowversion"
+      }
+    ],
+    "references": [
+      {
+        "table": "DeviceAssignments",
+        "name": "FK_BorrowRequestIssues_AffectedAllocation"
+      },
+      {
+        "table": "Users",
+        "name": "FK_BorrowRequestIssues_DetectedByUserId"
+      }
+    ]
+  },
+  "BorrowRequestEvents": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "bigint"
+      },
+      {
+        "name": "EventId",
+        "key": "UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "BorrowRequestId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "EventType",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "ActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "ActorUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ActorNameSnapshot",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "OccurredAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "OperationId",
+        "key": "",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Reason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "ChangesJson",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "FromStatus",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "ToStatus",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "PreviousEndAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "NewEndAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "PreviousPickupDeadlineAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "NewPickupDeadlineAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "OldAssignmentId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "NewAssignmentId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "IssueId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "HandoverRecordId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ReturnRecordId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "PreviousAssignedToStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "NewAssignedToStaffId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "BorrowerVisible",
+        "key": "",
+        "type": "bit"
+      },
+      {
+        "name": "PublicMessage",
+        "key": "",
+        "type": "nvarchar(1000)"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_BorrowRequestEvents_Actor"
+      },
+      {
+        "table": "BorrowRequests",
+        "name": "FK_BorrowRequestEvents_Request"
+      },
+      {
+        "table": "DeviceAssignments",
+        "name": "FK_BorrowRequestEvents_OldAssignmentId"
+      },
+      {
+        "table": "BorrowRequestIssues",
+        "name": "FK_BorrowRequestEvents_IssueId"
+      },
+      {
+        "table": "HandoverRecords",
+        "name": "FK_BorrowRequestEvents_HandoverRecordId"
+      },
+      {
+        "table": "ReturnRecords",
+        "name": "FK_BorrowRequestEvents_ReturnRecordId"
+      }
+    ]
+  },
+  "DeviceTypeEvents": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "bigint"
+      },
+      {
+        "name": "EventId",
+        "key": "UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "DeviceTypeId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "EventType",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "ActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "ActorUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ActorNameSnapshot",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "OccurredAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "OperationId",
+        "key": "",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Reason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "ChangesJson",
+        "key": "",
+        "type": "nvarchar(max)"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_DeviceTypeEvents_Actor"
+      },
+      {
+        "table": "DeviceTypes",
+        "name": "FK_DeviceTypeEvents_Type"
+      }
+    ]
+  },
+  "DeviceEvents": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "bigint"
+      },
+      {
+        "name": "EventId",
+        "key": "UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "DeviceId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "EventType",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "ActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "ActorUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ActorNameSnapshot",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "OccurredAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "OperationId",
+        "key": "",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Reason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "ChangesJson",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "PreviousStatus",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "NewStatus",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "ReturnLineId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "MaintenanceWindowId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "PreviousDeviceTypeId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "NewDeviceTypeId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_DeviceEvents_Actor"
+      },
+      {
+        "table": "Devices",
+        "name": "FK_DeviceEvents_Device"
+      },
+      {
+        "table": "ReturnLines",
+        "name": "FK_DeviceEvents_ReturnOrigin"
+      },
+      {
+        "table": "MaintenanceWindows",
+        "name": "FK_DeviceEvents_MaintenanceOrigin"
+      },
+      {
+        "table": "DeviceTypes",
+        "name": "FK_DeviceEvents_PreviousType"
+      }
+    ]
+  },
+  "MaintenanceWindowEvents": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "bigint"
+      },
+      {
+        "name": "EventId",
+        "key": "UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "MaintenanceWindowId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "EventType",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "ActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "ActorUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ActorNameSnapshot",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "OccurredAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "OperationId",
+        "key": "",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Reason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "ChangesJson",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "PreviousStatus",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "NewStatus",
+        "key": "",
+        "type": "nvarchar(32)"
+      },
+      {
+        "name": "PreviousStartAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "NewStartAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "PreviousEndAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "NewEndAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_MaintenanceWindowEvents_Actor"
+      },
+      {
+        "table": "MaintenanceWindows",
+        "name": "FK_MaintenanceWindowEvents_Maintenance"
+      }
+    ]
+  },
+  "UserEvents": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "bigint"
+      },
+      {
+        "name": "EventId",
+        "key": "UK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "TargetUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "EventType",
+        "key": "",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "ActorKind",
+        "key": "",
+        "type": "nvarchar(16)"
+      },
+      {
+        "name": "ActorUserId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "ActorNameSnapshot",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "OccurredAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "OperationId",
+        "key": "",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Reason",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "ChangesJson",
+        "key": "",
+        "type": "nvarchar(max)"
+      },
+      {
+        "name": "RoleId",
+        "key": "FK",
+        "type": "uniqueidentifier"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_UserEvents_Subject"
+      },
+      {
+        "table": "Roles",
+        "name": "FK_UserEvents_Role"
+      }
+    ]
+  },
+  "Notifications": {
+    "columns": [
+      {
+        "name": "Id",
+        "key": "PK",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "RecipientUserId",
+        "key": "FK, UK*",
+        "type": "uniqueidentifier"
+      },
+      {
+        "name": "Type",
+        "key": "UK*",
+        "type": "nvarchar(64)"
+      },
+      {
+        "name": "Title",
+        "key": "",
+        "type": "nvarchar(200)"
+      },
+      {
+        "name": "Message",
+        "key": "",
+        "type": "nvarchar(2000)"
+      },
+      {
+        "name": "CreatedAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "ReadAt",
+        "key": "",
+        "type": "datetimeoffset(7)"
+      },
+      {
+        "name": "BorrowRequestEventId",
+        "key": "FK, UK*",
+        "type": "bigint"
+      },
+      {
+        "name": "DeviceEventId",
+        "key": "FK, UK*",
+        "type": "bigint"
+      },
+      {
+        "name": "MaintenanceWindowEventId",
+        "key": "FK, UK*",
+        "type": "bigint"
+      },
+      {
+        "name": "UserEventId",
+        "key": "FK, UK*",
+        "type": "bigint"
+      }
+    ],
+    "references": [
+      {
+        "table": "Users",
+        "name": "FK_Notifications_Recipient"
+      },
+      {
+        "table": "BorrowRequestEvents",
+        "name": "FK_Notifications_BorrowRequestEventId"
+      },
+      {
+        "table": "DeviceEvents",
+        "name": "FK_Notifications_DeviceEventId"
+      },
+      {
+        "table": "MaintenanceWindowEvents",
+        "name": "FK_Notifications_MaintenanceWindowEventId"
+      },
+      {
+        "table": "UserEvents",
+        "name": "FK_Notifications_UserEventId"
+      }
+    ]
+  }
+}

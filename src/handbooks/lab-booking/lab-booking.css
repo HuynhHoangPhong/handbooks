@@ -1,0 +1,116 @@
+.lab-booking { --hb-primary:#a72e61; --hb-primary-dark:#792044; --hb-primary-soft:#fbe7ef; --hb-desk:#f4dce6; --hb-cover:#702a49; --hb-cover-hover:#913b60; --hb-cover-line:#ad6685; --hb-cover-ink:#fff8fb; --hb-cover-muted:#f5d6e3; --hb-sidebar:#f9e8ef; --hb-sidebar-line:#e8c8d6; --hb-sidebar-hover:#fff3f8; min-height:100vh; background:var(--hb-desk); }
+.lab-booking .toc details { margin: 9px 0; }
+.lab-booking .toc summary { padding: 9px; font-weight:600; color:#71324c; }
+.lab-booking .toc details .toc-direct { margin-left:12px; font-size:12px; }
+.lab-booking .toc-direct[aria-current=page] { background:#f2ccdc; color:#792044; font-weight:600; }
+.lab-booking .toc-search input { width:100%; padding:10px; border:1px solid #d9afc0; border-radius:8px; background:white; color:#39232d; }
+.lab-article p { white-space:pre-line; }
+.lab-table-wrap { overflow-x:auto; margin:20px 0; }
+.lab-article table { border-collapse:collapse; width:100%; font-size:13px; line-height:1.7; }
+.lab-article th,.lab-article td { border:1px solid #e8d1db; padding:10px 12px; text-align:left; vertical-align:top; }
+.lab-article th { background:#fae9f0; }
+.lab-article a { text-decoration:underline; overflow-wrap:anywhere; }
+.lab-article h3 { margin-top:24px; }
+.lab-image-button { display:block; width:100%; color:var(--hb-primary); }
+.lab-image-button img { width:100%; height:auto; object-fit:contain; }
+.lab-image-button span { display:block; margin-top:12px; }
+.lab-modal { position:fixed; inset:0; z-index:100; background:#24121bd9; display:grid; place-items:center; padding:20px; }
+.lab-modal-content { background:white; border-radius:12px; width:min(1200px,100%); max-height:95vh; padding:20px; }
+.lab-modal-content header,.lab-zoom-controls { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.lab-zoom-controls { justify-content:flex-start; padding:12px 0; }
+.lab-zoom-controls button { border:1px solid #d9afc0; border-radius:6px; padding:3px 12px; }
+.lab-zoom-stage { overflow:auto; max-height:70vh; }
+.lab-zoom-stage img { display:block; max-width:none; }
+/* Lab Booking uses a soft rose palette throughout its reading shell. */
+.lab-booking { --hb-primary:#ad607c; --hb-primary-dark:#7e4058; --hb-primary-soft:#fbeff3; --hb-desk:#fbf0f3; --hb-cover:#f5dce5; --hb-cover-hover:#efd0dc; --hb-cover-line:#e8c6d3; --hb-cover-ink:#573542; --hb-cover-muted:#805d69; --hb-sidebar:#fff8fa; --hb-sidebar-line:#efdce3; --hb-sidebar-hover:#faeaf0; --hb-line:#f0e0e5; }
+.lab-booking .app-header { box-shadow:0 3px 18px #9e64700d; }
+.lab-booking .brand-name:hover,.lab-booking .back-to-selector:hover,.lab-booking .header-actions>a:hover { color:#633c4b; }
+.lab-booking .app-sidebar { scrollbar-color:#dfbdca transparent; }
+.lab-booking .toc-search { color:#8a6773; background:#fff; border-color:#eed9e1; padding:0; }
+.lab-booking .toc-search:focus-within { box-shadow:0 0 0 3px #eecfdb80; }
+.lab-booking .toc-search input { border:0; background:transparent; }
+.lab-booking .toc-direct { color:#654e57; }
+.lab-booking .toc-direct:hover { background:#fbedf2; }
+.lab-booking .toc-direct[aria-current=page] { background:#f4dce5; color:#794258; }
+.lab-booking .toc .lab-nav-group { margin:3px 0; }
+.lab-booking .toc .lab-nav-group summary { display:flex; align-items:center; gap:11px; padding:10px 9px; color:#654e57; list-style:none; border-radius:7px; font-size:13px; }
+.lab-booking .toc .lab-nav-group summary::-webkit-details-marker { display:none; }
+.lab-booking .toc .lab-nav-group summary::after { content:'›'; margin-left:auto; font-size:19px; line-height:1; transition:transform .15s; }
+.lab-booking .toc .lab-nav-group[open] summary::after { transform:rotate(90deg); }
+.lab-booking .toc .lab-nav-group summary:hover { background:#fbedf2; }
+.lab-booking .lab-nav-group summary svg { color:#bd8498; }
+.lab-booking .toc .lab-nav-children .toc-direct { margin-left:19px; line-height:1.6; }
+.lab-booking .breadcrumbs,.lab-booking .breadcrumbs a { color:#826471; }
+.lab-booking .book { box-shadow:0 16px 38px #965b7020, 0 3px 0 #fff8fa, 0 5px 0 #eedce3, 0 7px 0 #d6b4c1; }
+.lab-booking .page-navigation { background:#f6e1e9; border-color:#ead0da; }
+.lab-booking .page-navigation button { color:#704859; }
+.lab-booking :focus-visible { outline-color:#ca8ba3; }
+.lab-booking .page-navigation button:not(:disabled):hover { border-color:#d7a9bb; color:#633c4b; background:#edcfdb; }
+.lab-reading-tabs { display:flex; gap:22px; border-bottom:1px solid #eddae2; margin:0 0 28px; }
+.lab-reading-tabs button { padding:10px 3px; color:#866572; border-bottom:2px solid transparent; }
+.lab-reading-tabs button[aria-selected=true] { color:#9a4d6a; font-weight:600; border-color:#c87f9a; }
+.lab-reading-section { border-top:1px solid #f1e3e9; padding:19px 0 4px; }
+.lab-reading-section h3 { color:#804c60; }
+.lab-reading-section p { margin-bottom:12px; }
+.lab-related { display:flex; flex-wrap:wrap; gap:8px; }
+.lab-related button { background:#faedf2; color:#8e4a65; border-radius:7px; padding:7px 10px; font-size:12px; }
+.lab-code-link { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:12px; margin:8px 0; border:1px solid #f0dfe6; border-radius:8px; overflow-wrap:anywhere; }
+.lab-code-link a { color:#a45270; }
+.lab-source-note { color:#806a73; }
+.lab-schema-item { padding:9px 0; border-bottom:1px solid #f5e9ee; }
+.lab-schema-item strong { font-size:13px; color:#8b4b64; }
+.lab-schema-item p { margin:2px 0 0; }
+.lab-diagram-credit { margin-top:18px; text-align:center; color:#806674; font-size:12px; }
+@media (max-width: 600px) { .lab-booking .header-actions { gap:4px; } .lab-booking .header-actions>a { padding:6px; min-height:34px; font-size:10px; } }
+.lab-booking { --hb-primary:#a64f72; --hb-primary-dark:#78374f; --hb-primary-soft:#f8e8ef; --hb-desk:#f1dce5; --hb-cover:#9c6179; --hb-cover-hover:#af738b; --hb-cover-line:#c895a9; --hb-cover-ink:#fff9fb; --hb-cover-muted:#f7e4ec; --hb-sidebar:#faedf2; --hb-sidebar-line:#e8ccd7; --hb-sidebar-hover:#fff7fa; --hb-line:#eedde4; }
+.lab-booking .app-header { box-shadow:0 5px 24px #8b506423; }
+.lab-booking .brand-mark { background:#b97f96; box-shadow:inset 0 0 0 1px #f8dce7; }
+.lab-booking .brand-name:hover,.lab-booking .back-to-selector:hover,.lab-booking .header-actions>a:hover { color:#fff; }
+.lab-booking .header-actions button:hover,.lab-booking .header-actions>a:hover { background:#ac7189; }
+.lab-booking .sound-toggle.sound-on { background:#b77f96; }
+.lab-booking .page-navigation { background:#a56981; color:#fff8fb; border-color:#bd8ca0; }
+.lab-booking .page-navigation button { color:#fff; background:#b77f96; border-color:#d1a5b7; }
+.lab-booking .page-navigation button:not(:disabled):hover { background:#c38da2; color:#fff; border-color:#e8c7d4; }
+.lab-booking .book { background:#fffdfd; box-shadow:0 16px 38px #965b7020, 0 3px 0 #fff8fa, 0 5px 0 #eedce3, 0 7px 0 #cb9eaf; }
+.lab-booking .leaf,.lab-booking .paper-full { background:#fffdfd; }
+@media (max-width: 600px) { .lab-booking .header-actions { gap:4px; } .lab-booking .header-actions>a,.lab-booking .header-actions>button { padding:6px; min-height:34px; font-size:10px; } .lab-booking .header-actions svg { width:15px; height:15px; } }
+.lab-booking .leaf-left { position:relative; } .lab-booking .lab-diagram-credit { position:absolute; bottom:20px; left:34px; margin:0; text-align:left; } @media (max-width:480px) { .lab-booking .lab-diagram-credit { left:23px; bottom:17px; } }
+/* Hồng sáng với sắc ấm cho khung đọc Lab Booking. */
+.lab-booking { --hb-primary:#b64f6c; --hb-primary-dark:#89364e; --hb-primary-soft:#fff0f3; --hb-desk:#fff1f3; --hb-cover:#e994a7; --hb-cover-hover:#df8399; --hb-cover-line:#f3bdc8; --hb-cover-ink:#fff; --hb-cover-muted:#fff4f5; --hb-sidebar:#fff8f8; --hb-sidebar-line:#f5d9dc; --hb-sidebar-hover:#fff0f1; --hb-line:#f3e0e2; }
+.lab-booking .app-header { box-shadow:0 5px 24px #d56c801c; }
+.lab-booking .brand-mark { background:#f1acb9; box-shadow:inset 0 0 0 1px #ffe1e5; }
+.lab-booking .header-actions button:hover,.lab-booking .header-actions>a:hover { background:#d97e94; }
+.lab-booking .sound-toggle.sound-on { background:#d98297; }
+.lab-booking .app-sidebar { scrollbar-color:#efbfc7 transparent; }
+.lab-booking .toc-search { color:#9b6b72; border-color:#f1d4d8; }
+.lab-booking .toc-search:focus-within { box-shadow:0 0 0 3px #f6d6dd; }
+.lab-booking .toc-direct,.lab-booking .toc .lab-nav-group summary { color:#714d54; }
+.lab-booking .toc-direct:hover,.lab-booking .toc .lab-nav-group summary:hover { background:#fff0f2; }
+.lab-booking .toc-direct[aria-current=page] { background:#fbe0e5; color:#8b3e54; }
+.lab-booking .lab-nav-group summary svg { color:#d8899a; }
+.lab-booking .breadcrumbs,.lab-booking .breadcrumbs a { color:#946c73; }
+.lab-booking .book { background:#fffefd; box-shadow:0 16px 38px #c9788520,0 3px 0 #fff9f9,0 5px 0 #f5e0e2,0 7px 0 #e5bbc2; }
+.lab-booking .leaf,.lab-booking .paper-full { background:#fffefd; }
+.lab-booking .page-navigation { background:#e69aae; border-color:#f1bfca; }
+.lab-booking .page-navigation button { background:#dc879b; border-color:#f4bdc8; }
+.lab-booking .page-navigation button:not(:disabled):hover { background:#d5788f; border-color:#ffe1e6; }
+.lab-booking .lab-reading-tabs button[aria-selected=true] { color:#a84965; border-color:#dc8ba0; }
+.lab-booking .lab-reading-section h3,.lab-booking .lab-schema-item strong { color:#a24f65; }
+.lab-booking .lab-related button,.lab-booking .lab-article th { background:#fff0f2; color:#9a4b60; }
+.lab-booking :focus-visible { outline-color:#e48ea2; }
+/* Bảng màu hồng và san hô theo mẫu tham khảo. */
+.lab-booking { --hb-primary:#c9286c; --hb-primary-dark:#98214f; --hb-primary-soft:#fff0f5; --hb-desk:#fff1f3; --hb-cover:#e9327d; --hb-cover-hover:#c92565; --hb-cover-line:#ff9fc3; --hb-cover-ink:#fff; --hb-cover-muted:#fff1f6; --hb-sidebar:#fff9fa; --hb-sidebar-line:#f7dbe3; --hb-sidebar-hover:#fff0f5; --hb-line:#f4e0e5; }
+.lab-booking .app-header { background:linear-gradient(110deg,#ed3984 0%,#fd5199 58%,#fe6b65 100%); box-shadow:0 5px 24px #e3437326; }
+.lab-booking .brand-mark { background:#ffffff2b; box-shadow:inset 0 0 0 1px #ffffff75; }
+.lab-booking .header-actions button:hover,.lab-booking .header-actions>a:hover { background:#9a164c70; }
+.lab-booking .sound-toggle.sound-on { background:#a51d5760; }
+.lab-booking .toc-direct[aria-current=page] { background:#ffe1ed; color:#98214f; }
+.lab-booking .lab-nav-group summary svg { color:#e84987; }
+.lab-booking .toc-direct:hover,.lab-booking .toc .lab-nav-group summary:hover { background:#fff0f5; }
+.lab-booking .page-navigation { background:linear-gradient(110deg,#e9327d,#e85164); border-color:#f69ab0; }
+.lab-booking .page-navigation button { background:#a61d5960; border-color:#ffffff66; }
+.lab-booking .page-navigation button:not(:disabled):hover { background:#941c506e; border-color:#fff; }
+.lab-booking .lab-reading-tabs button[aria-selected=true] { color:#b42661; border-color:#fd5199; }
+.lab-booking .lab-reading-section h3,.lab-booking .lab-schema-item strong { color:#a6315e; }
+.lab-booking .lab-related button,.lab-booking .lab-article th { background:#fff0f5; color:#a12c59; }
+.lab-booking :focus-visible { outline-color:#e74283; }
